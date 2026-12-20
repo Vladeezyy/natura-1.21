@@ -4,7 +4,12 @@ plugins {
 }
 
 legacyForge {
-    version = forge_version
+    enable {
+        forgeVersion = forge_version
+        // ModDevGradle leaves the recompilation out on CI; with the obfuscated parameter names of the binary game classes
+        // and an annotation processor (the mixin refmap) javac fails: "variable o is already defined in constructor"
+        disableRecompilation = false
+    }
     parchment {
         minecraftVersion = parchment_minecraft
         mappingsVersion = parchment_version
