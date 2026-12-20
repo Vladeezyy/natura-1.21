@@ -21,6 +21,7 @@ public class FabricGameTests {
     @GameTest(structure = AREA, maxTicks = 100) public void redwood_leaves_decay(GameTestHelper h) { NaturaGameTests.run("redwood_leaves_decay", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void fusewood_explodes(GameTestHelper h) { NaturaGameTests.run("fusewood_explodes", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void recipes(GameTestHelper h) { NaturaGameTests.run("recipes", h); }
+    @GameTest(structure = AREA, maxTicks = 100) public void every_recipe_crafts(GameTestHelper h) { NaturaGameTests.run("every_recipe_crafts", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void workbench_menu(GameTestHelper h) { NaturaGameTests.run("workbench_menu", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void crops(GameTestHelper h) { NaturaGameTests.run("crops", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void grown_crops_do_not_tick(GameTestHelper h) { NaturaGameTests.run("grown_crops_do_not_tick", h); }
