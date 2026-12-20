@@ -399,3 +399,23 @@ graphics (vanilla leaves, `BlockEnumBerryBush.getBlockLayer` SOLID).
   "Fast" preset), whatever the model asks, so the leaves were right. Berry bushes are not leaves: a client mixin on
   `forceOpaque` (common, both loaders) treats them the same way.
 - DevScene: `plants_fast` and `logs_leaves_fast` shots with cutout leaves off.
+
+## Recipes before vanilla's (1.0.2, 2026-12-20)
+
+Reported on CurseForge: "Despite seeing the recipe", crafting does not give it. Vanilla's crafting table, sticks, bowl,
+bookshelf and wooden tools take any planks (`#minecraft:planks`), so with Natura planks both recipes match and the first
+in the recipe map wins; that order changes with the mods installed. In a plain game 17 of Natura's crafts gave the
+vanilla item (workbenches, nether bowls, sticks, bookshelves, tools).
+
+- `RecipeManagerMixin` (common, both loaders): when vanilla's recipe won, the type is crafting and a Natura item is in
+  the grid, a matching Natura recipe is taken instead. Results of other mods and modpacks are never replaced, nor the recipe a player
+  placed from the recipe book.
+- Game test `every_recipe_crafts`: every crafting recipe with every item its ingredients take, in the menus of the
+  vanilla crafting table and of a Natura workbench.
+
+## Railcraft Reborn (1.0.2, 2026-12-20)
+
+With Railcraft Reborn 1.4 the game did not start: it overwrites `OldMinecartBehavior.moveAlongTrack`, and Natura's blaze
+rail injectors inside that method failed. The top speed is set in `getMaxSpeed` now and the golden rail's push runs
+around the `moveAlongTrack` call in `tick`. Same distances as 1.0.1 on vanilla and blaze rails (40 ticks on a NeoForge
+server), with Railcraft 1.4.15 too.

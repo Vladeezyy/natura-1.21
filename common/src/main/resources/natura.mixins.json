@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.progwml6.natura.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["FireBlockInvoker", "OldMinecartBehaviorMixin"],
+  "mixins": ["FireBlockInvoker", "OldMinecartBehaviorMixin", "RecipeManagerMixin"],
   "client": ["BerryBushOpaqueMixin"],
   "injectors": {
     "defaultRequire": 1

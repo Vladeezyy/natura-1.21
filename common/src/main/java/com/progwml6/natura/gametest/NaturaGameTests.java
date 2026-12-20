@@ -54,6 +54,7 @@ public final class NaturaGameTests {
         TESTS.put("redwood_leaves_decay", NaturaGameTests::redwoodLeavesDecay);
         TESTS.put("fusewood_explodes", NaturaGameTests::fusewoodExplodes);
         TESTS.put("recipes", NaturaGameTests::recipes);
+        TESTS.put("every_recipe_crafts", NaturaGameTests::everyRecipeCrafts);
         TESTS.put("workbench_menu", NaturaGameTests::workbenchMenu);
         TESTS.put("crops", NaturaGameTests::crops);
         TESTS.put("grown_crops_do_not_tick", NaturaGameTests::grownCropsDoNotTick);
@@ -298,6 +299,61 @@ public final class NaturaGameTests {
         out = craft(helper, 2, 2, new ItemStack(com.progwml6.natura.common.NaturaItems.BOWLS.get("ghostwood").get()), new ItemStack(berries.get("raspberry").get()),
                 new ItemStack(berries.get("blueberry").get()), new ItemStack(berries.get("blackberry").get()));
         helper.assertTrue(out.is(com.progwml6.natura.common.NaturaItems.SOUPS.get("berry_medley").get()), "bowl and three berries -> berry medley: " + out);
+        helper.succeed();
+    }
+
+    /**
+     * Every crafting recipe of Natura, with every item each of its ingredients takes, in a crafting table as a player
+     * does it: the items into the grid of the menu, the result out of the result slot. No other recipe may win.
+     */
+    private static void everyRecipeCrafts(GameTestHelper helper) {
+        var level = helper.getLevel();
+        ServerPlayer player = player(helper);
+        BlockPos pos = new BlockPos(2, 1, 3);
+        List<String> failures = new ArrayList<>();
+        int crafted = 0;
+        for (Block table : List.of(Blocks.CRAFTING_TABLE, NaturaBlocks.WOODS.get(NaturaWood.MAPLE).workbench().get())) {
+            helper.setBlock(pos, table);
+            player.openMenu(helper.getBlockState(pos).getMenuProvider(level, helper.absolutePos(pos)));
+            var menu = player.containerMenu;
+            for (var holder : level.recipeAccess().getRecipes()) {
+                if (!holder.id().identifier().getNamespace().equals(Natura.MODID) || !(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe recipe)) {
+                    continue;
+                }
+                int width = recipe instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped ? shaped.getWidth() : 3;
+                var slots = recipe.placementInfo().slotsToIngredientIndex();
+                var ingredients = recipe.placementInfo().ingredients().stream().map(i -> i.items().map(item -> new ItemStack(item.value())).toArray(ItemStack[]::new)).toList();
+                int variants = ingredients.stream().mapToInt(i -> i.length).max().orElse(0);
+                ItemStack expected = recipe.display().get(0).result().resolveForFirstStack(net.minecraft.world.item.crafting.display.SlotDisplayContext.fromLevel(level));
+                if (variants == 0 || expected.isEmpty()) {
+                    failures.add(holder.id().identifier().getPath() + " takes nothing or makes nothing");
+                }
+                for (int v = 0; v < variants; v++) {
+                    List<ItemStack> grid = new ArrayList<>(java.util.Collections.nCopies(9, ItemStack.EMPTY));
+                    for (int i = 0; i < slots.size(); i++) {
+                        if (slots.getInt(i) >= 0) {
+                            ItemStack[] items = ingredients.get(slots.getInt(i));
+                            grid.set(i / width * 3 + i % width, items[v % items.length].copyWithCount(1));
+                        }
+                    }
+                    String from = grid.toString();
+                    for (int i = 0; i < 9; i++) {
+                        menu.getSlot(1 + i).set(grid.get(i));
+                    }
+                    menu.clicked(0, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, player);
+                    ItemStack out = menu.getCarried();
+                    crafted++;
+                    if (!ItemStack.isSameItemSameComponents(out, expected) || out.getCount() != expected.getCount()) {
+                        failures.add(holder.id().identifier().getPath() + " from " + from + " gave " + out + " not " + expected);
+                    }
+                    menu.setCarried(ItemStack.EMPTY);
+                }
+            }
+            player.closeContainer();
+        }
+        player.discard();
+        Natura.LOG.info("every_recipe_crafts: {} crafted, {} failures: {}", crafted, failures.size(), failures);
+        helper.assertTrue(crafted > 500 && failures.isEmpty(), crafted + " crafted, failed: " + failures);
         helper.succeed();
     }
 
