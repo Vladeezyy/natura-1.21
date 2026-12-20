@@ -13,7 +13,13 @@ neoForge {
     }
 }
 
+repositories {
+    maven { url = 'https://maven.fabricmc.net' }
+}
+
 dependencies {
+    // mixins live in common, both loaders ship Mixin at runtime
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7'
     // Jade (the 1.12 Waila plugin): the API is the same in the NeoForge and the Fabric jar
     compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
 }

@@ -393,3 +393,16 @@ graphics (vanilla leaves, `BlockEnumBerryBush.getBlockLayer` SOLID).
 - DevScene: `plants_fast` and `logs_leaves_fast` shots with fast graphics.
 - DevScene makes its world when it is missing (as on mc/1.20.1) and opens it past the accessibility onboarding screen
   of a new run folder, which stopped `--quickPlaySingleplayer`.
+
+## Recipes before vanilla's (1.0.2, 2026-12-20)
+
+Reported on CurseForge: "Despite seeing the recipe", crafting does not give it. Vanilla's crafting table, sticks, bowl,
+bookshelf and wooden tools take any planks (`#minecraft:planks`), so with Natura planks both recipes match and the first
+in the recipe map wins; that order changes with the mods installed. In a plain game up to 28 of Natura's crafts gave the
+vanilla item (workbenches, nether bowls, sticks, bookshelves, tools).
+
+- `RecipeManagerMixin` (common, both loaders): when vanilla's recipe won, the type is crafting and a Natura item is in
+  the grid, a matching Natura recipe is taken instead. Results of other mods and modpacks are never replaced, nor the recipe a player
+  placed from the recipe book.
+- Game test `every_recipe_crafts`: every crafting recipe with every item its ingredients take, in the menus of the
+  vanilla crafting table and of a Natura workbench.
