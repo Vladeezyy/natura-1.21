@@ -98,17 +98,17 @@ public class ImpEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return PIG.ambientSound().value();
+        return PIG.ambientSound().map(net.minecraft.core.Holder::value).orElse(null);
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return PIG.hurtSound().value();
+        return PIG.hurtSound().map(net.minecraft.core.Holder::value).orElse(null);
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return PIG.deathSound().value();
+        return PIG.deathSound().map(net.minecraft.core.Holder::value).orElse(null);
     }
 
     @Override

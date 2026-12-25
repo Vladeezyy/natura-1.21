@@ -461,3 +461,19 @@ With Railcraft Reborn 1.4 the game did not start: it overwrites `OldMinecartBeha
 rail injectors inside that method failed. The top speed is set in `getMaxSpeed` now and the golden rail's push runs
 around the `moveAlongTrack` call in `tick`. Same distances as 1.0.1 on vanilla and blaze rails (40 ticks on a NeoForge
 server), with Railcraft 1.4.15 too.
+
+## Minecraft 26.4 (branch mc/26.4, 2026-12-25)
+
+Built against 26.4.1: NeoForge 26.4.1.5-beta, Fabric API 0.170.1 / Loader 0.20.1; the jars take 26.4 and 26.4.1.
+
+- Sounds: a block's sound is a key into the `block_sound_set` registry (`BlockSoundSets`), read with
+  `state.getSounds(level)`; block set types and tree growers have no name of their own.
+- Client: entity renderers are entries of a client registry. NeoForge's `RegisterEvent` comes once per registry, the
+  first ones before the entity types exist, so the listener checks the registry key first.
+- Spawn eggs: they did nothing since 26.1.2. The eggs were plain items with the `spawnEgg` property, and using one on a
+  block is code of `SpawnEggItem`. They are `SpawnEggItem`s again; dispensers need the `dispense_behavior` component on
+  26.4. Game test `spawn_eggs`: every egg on a block and from a dispenser.
+- Resources and world generation data: unchanged.
+- Scene: waits for the first resource load (Jade checks its translations on every screen of a dev run); the creative tab
+  is opened through a new screen, `selectTab` only finds the tabs of the open page.
+- 52 game tests on NeoForge 26.4.1 and 26.4, Fabric 26.4.1 and with the Fabric release jar; scenes and world generation shots on both loaders.

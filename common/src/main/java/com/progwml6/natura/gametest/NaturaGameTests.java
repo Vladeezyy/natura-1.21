@@ -76,6 +76,7 @@ public final class NaturaGameTests {
         TESTS.put("flint_and_blaze", NaturaGameTests::flintAndBlaze);
         TESTS.put("imp_armor", NaturaGameTests::impArmor);
         TESTS.put("mob_stats", NaturaGameTests::mobStats);
+        TESTS.put("spawn_eggs", NaturaGameTests::spawnEggs);
         TESTS.put("heatscar_babies", NaturaGameTests::heatscarBabies);
         TESTS.put("nitro_creeper", NaturaGameTests::nitroCreeper);
         TESTS.put("imp_breeding", NaturaGameTests::impBreeding);
@@ -178,7 +179,7 @@ public final class NaturaGameTests {
             helper.assertTrue(hardness == (float) e[1] && block.getExplosionResistance() == (float) e[2],
                     e[0] + ": " + hardness + " / " + block.getExplosionResistance());
         }
-        helper.assertTrue(block("bloodwood_log").defaultBlockState().getSoundType() == net.minecraft.world.level.block.SoundType.METAL, "bloodwood sounds");
+        helper.assertTrue(block("bloodwood_log").defaultBlockState().getSounds().orElse(null) == net.minecraft.world.level.block.sounds.BlockSoundSets.METAL, "bloodwood sounds");
         helper.succeed();
     }
 
@@ -742,6 +743,54 @@ public final class NaturaGameTests {
         }
         helper.assertTrue(tool("imp_armor_chestplate").getMaxDamage() == 16 * 33, "imp armor durability factor 33");
         helper.succeed();
+    }
+
+    /** Every spawn egg places its mob when used on a block, and from a dispenser. */
+    private static void spawnEggs(GameTestHelper helper) {
+        var eggs = com.progwml6.natura.entities.NaturaEntities.spawnEggs();
+        List<net.minecraft.world.entity.EntityType<?>> types = List.of(com.progwml6.natura.entities.NaturaEntities.IMP.get(),
+                com.progwml6.natura.entities.NaturaEntities.HEATSCAR_SPIDER.get(), com.progwml6.natura.entities.NaturaEntities.BABY_HEATSCAR_SPIDER.get(),
+                com.progwml6.natura.entities.NaturaEntities.NITRO_CREEPER.get());
+        ServerPlayer player = player(helper);
+        BlockPos floor = new BlockPos(3, 1, 3);
+        helper.setBlock(floor, Blocks.STONE);
+        for (int i = 0; i < eggs.size(); i++) {
+            ItemStack egg = new ItemStack(eggs.get(i).get());
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, egg);
+            egg.useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(helper.absolutePos(floor)), net.minecraft.core.Direction.UP, helper.absolutePos(floor), false)));
+            helper.assertTrue(discardMobs(helper, types.get(i)) == 1, types.get(i) + ": the egg used on a block");
+        }
+        player.discard();
+        BlockPos dispenser = new BlockPos(3, 2, 3);
+        dispense(helper, dispenser, eggs, types, 0);
+    }
+
+    private static void dispense(GameTestHelper helper, BlockPos pos, List<? extends java.util.function.Supplier<net.minecraft.world.item.Item>> eggs,
+                                 List<net.minecraft.world.entity.EntityType<?>> types, int index) {
+        if (index == eggs.size()) {
+            helper.succeed();
+            return;
+        }
+        helper.setBlock(pos.east(), Blocks.AIR);
+        helper.setBlock(pos, Blocks.DISPENSER.defaultBlockState().setValue(net.minecraft.world.level.block.DispenserBlock.FACING, net.minecraft.core.Direction.UP));
+        ((net.minecraft.world.Container) helper.getLevel().getBlockEntity(helper.absolutePos(pos))).setItem(0, new ItemStack(eggs.get(index).get()));
+        helper.setBlock(pos.east(), Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(8, () -> {
+            helper.assertTrue(discardMobs(helper, types.get(index)) == 1, types.get(index) + ": the egg from a dispenser");
+            helper.setBlock(pos, Blocks.AIR);
+            dispense(helper, pos, eggs, types, index + 1);
+        });
+    }
+
+    /** How many mobs of the type stand there; removes every mob. */
+    private static int discardMobs(GameTestHelper helper, net.minecraft.world.entity.EntityType<?> type) {
+        var area = new net.minecraft.world.phys.AABB(helper.absolutePos(new BlockPos(3, 2, 3))).inflate(3);
+        var mobs = helper.getLevel().getEntities((net.minecraft.world.entity.Entity) null, area, e -> e.getType() == type);
+        mobs.forEach(net.minecraft.world.entity.Entity::discard);
+        // a removed heatscar spider leaves 2-4 babies: gone too, before the baby's own egg is counted
+        helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area).forEach(net.minecraft.world.entity.Entity::discard);
+        return mobs.size();
     }
 
     private static void mobStats(GameTestHelper helper) {

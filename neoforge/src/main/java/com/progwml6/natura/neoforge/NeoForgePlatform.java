@@ -21,6 +21,7 @@ import com.progwml6.natura.platform.Platform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.network.Connection;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -30,6 +31,7 @@ import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -84,7 +86,7 @@ public class NeoForgePlatform implements Platform {
     @SuppressWarnings("unchecked")
     public Item spawnEgg(Supplier<? extends EntityType<? extends Mob>> type, int background, int highlight, Item.Properties properties) {
         // 26.x: entity types are registered before items; the egg colours are textures now (tools/convert_26.py)
-        return new Item(properties.spawnEgg(type.get()));
+        return new SpawnEggItem(properties.spawns(type.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     }
 
     @Override

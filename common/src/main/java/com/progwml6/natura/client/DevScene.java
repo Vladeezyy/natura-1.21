@@ -134,13 +134,17 @@ public final class DevScene {
             worldCreated = true;
             return false;
         }
+        // the first resource load is still running: Jade checks its translations on every screen opened in a dev run
+        if (mc.gui.overlay() != null) {
+            return true;
+        }
         if (mc.options.onboardAccessibility) {
             mc.options.onboardAccessibility = false;
             mc.options.save();
             mc.gui.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
             return true;
         }
-        if (mc.gui.overlay() != null || !(mc.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen)) {
+        if (!(mc.gui.screen() instanceof net.minecraft.client.gui.screens.TitleScreen)) {
             return true;
         }
         worldCreated = true;
@@ -497,12 +501,14 @@ public final class DevScene {
         tp(player, player.level(), cx, eyeY - player.getEyeHeight(), ez, 180.0F, pitch);
     }
 
+    /** 26.4: selectTab only finds the tabs of the open page; a new screen opens on the page of the selected tab. */
     private static void selectTab(Minecraft mc, CreativeModeTab tab) {
-        if (!(mc.gui.screen() instanceof CreativeModeInventoryScreen screen)) return;
+        if (!(mc.gui.screen() instanceof CreativeModeInventoryScreen)) return;
         try {
-            var method = CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", CreativeModeTab.class);
-            method.setAccessible(true);
-            method.invoke(screen, tab);
+            var field = CreativeModeInventoryScreen.class.getDeclaredField("selectedTab");
+            field.setAccessible(true);
+            field.set(null, tab);
+            mc.gui.setScreen(new CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), true));
         } catch (ReflectiveOperationException e) {
             Natura.LOG.warn("[scene] could not select the creative tab", e);
         }

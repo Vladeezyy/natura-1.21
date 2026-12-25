@@ -42,6 +42,7 @@ public class FabricGameTests {
     @GameTest(structure = AREA, maxTicks = 100) public void kama(GameTestHelper h) { NaturaGameTests.run("kama", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void flint_and_blaze(GameTestHelper h) { NaturaGameTests.run("flint_and_blaze", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void imp_armor(GameTestHelper h) { NaturaGameTests.run("imp_armor", h); }
+    @GameTest(structure = AREA, maxTicks = 100) public void spawn_eggs(GameTestHelper h) { NaturaGameTests.run("spawn_eggs", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void mob_stats(GameTestHelper h) { NaturaGameTests.run("mob_stats", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void heatscar_babies(GameTestHelper h) { NaturaGameTests.run("heatscar_babies", h); }
     @GameTest(structure = AREA, maxTicks = 100) public void nitro_creeper(GameTestHelper h) { NaturaGameTests.run("nitro_creeper", h); }

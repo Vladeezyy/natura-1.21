@@ -1,7 +1,5 @@
 package com.progwml6.natura.fabric;
 
-import net.minecraft.resources.RegistryOps;
-
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
@@ -25,6 +23,7 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -73,7 +72,7 @@ public class NaturaFabric implements ModInitializer {
         }
 
         @Override
-        public boolean test(RegistryOps.RegistryInfoLookup registryLookup) {
+        public boolean test(HolderGetter.Provider registryLookup) {
             return ConfigOptionEnabledCondition.test(this.setting);
         }
     }

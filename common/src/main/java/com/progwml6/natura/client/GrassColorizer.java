@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.GrassColor;
@@ -55,8 +54,8 @@ public final class GrassColorizer implements ResourceManagerReloadListener {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
             Biome biome = reader.getBiome(p).value();
             // 1.12 used the height-adjusted temperature of the centre position; 1.21 keeps that private: the biome's own
-            double temp = Mth.clamp(biome.getBaseTemperature(), 0.0F, 1.0F);
-            double rain = Mth.clamp(com.progwml6.natura.platform.Services.PLATFORM.downfall(biome), 0.0F, 1.0F);
+            double temp = Math.clamp(biome.getBaseTemperature(), 0.0F, 1.0F);
+            double rain = Math.clamp(com.progwml6.natura.platform.Services.PLATFORM.downfall(biome), 0.0F, 1.0F);
             int color = type == 1 ? lookup(blue, temp, rain) : lookup(orange, temp, rain);
             r += (color & 0xFF0000) >> 16;
             g += (color & 0xFF00) >> 8;

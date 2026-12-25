@@ -1,7 +1,7 @@
-# Natura for Minecraft 1.21.1 (unofficial port)
+# Natura for Minecraft 1.21.1 and 26.4 (unofficial port)
 
 An unofficial port of [Natura](https://github.com/progwml6/Natura) 4.3.2 (Minecraft 1.12.2) by mDiyo, progwml6 and
-the Slime Knights to Minecraft 1.21.1 for **NeoForge** 21.1 and **Fabric** (Fabric API required).
+the Slime Knights to Minecraft 1.21.1 and 26.4 for **NeoForge** and **Fabric** (Fabric API required).
 
 > Heyo, Redwood trees! Chop them all day long!
 

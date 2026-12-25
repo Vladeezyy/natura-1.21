@@ -32,7 +32,7 @@ public class NaturaSaplingBlock extends SaplingBlock {
     private final boolean hanging;
 
     public NaturaSaplingBlock(String name, Tree tree, TagKey<Block> soil, boolean hanging, Properties properties) {
-        super(new TreeGrower("natura_" + name, WeightedList.of(), WeightedList.of(), WeightedList.of(), null), properties);
+        super(new TreeGrower(WeightedList.of(), WeightedList.of(), WeightedList.of(), null), properties);
         this.tree = tree;
         this.soil = soil;
         this.hanging = hanging;

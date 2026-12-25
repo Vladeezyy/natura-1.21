@@ -19,7 +19,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -62,8 +62,8 @@ public class HeatscarSpiderEntity extends Spider {
             }
             BlockState state = this.level().getBlockState(BlockPos.containing(this.getX(), this.getY() - 0.2D, this.getZ()));
             if (!state.isAir()) {
-                SoundType sound = state.getSoundType();
-                this.playSound(sound.getStepSound(), sound.getVolume() * 0.5F, sound.getPitch() * 0.75F);
+                BlockSoundSet sounds = state.getSounds(this.level());
+                sounds.stepSound().ifPresent(step -> this.playSound(step.value(), sounds.volume() * 0.5F, sounds.pitch() * 0.75F));
             }
             return true;
         }

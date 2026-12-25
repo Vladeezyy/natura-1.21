@@ -57,8 +57,10 @@ import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -110,8 +112,8 @@ public final class NaturaBlocks {
     public static BlockEntry<HopperBlock> BLAZE_HOPPER;
     public static Supplier<BlockEntityType<NetherrackFurnaceBlockEntity>> NETHERRACK_FURNACE_BE;
     /** 1.12 netherrack button: a stone button (20 ticks, no arrows) with the wooden click sounds. */
-    private static final BlockSetType NETHERRACK = new BlockSetType("natura_netherrack", true, true, false, BlockSetType.PressurePlateSensitivity.MOBS,
-            SoundType.WOOD, net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN,
+    private static final BlockSetType NETHERRACK = new BlockSetType(true, true, false, BlockSetType.PressurePlateSensitivity.MOBS,
+            BlockSoundSets.WOOD, net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN,
             net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN,
             net.minecraft.sounds.SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, net.minecraft.sounds.SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON,
             net.minecraft.sounds.SoundEvents.WOODEN_BUTTON_CLICK_OFF, net.minecraft.sounds.SoundEvents.WOODEN_BUTTON_CLICK_ON);
@@ -132,18 +134,18 @@ public final class NaturaBlocks {
         // NaturaCommons: clouds
         for (String cloud : new String[] {"white", "dark", "ash", "sulfur"}) {
             CLOUDS.put(cloud, block(cloud + "_cloud", () -> new CloudBlock(cloud.equals("sulfur"), Registration.blockProps()
-                    .mapColor(MapColor.SNOW).strength(0.3F).sound(SoundType.WOOL).noOcclusion().dynamicShape().isSuffocating((s, l, p) -> false)
+                    .mapColor(MapColor.SNOW).strength(0.3F).sound(BlockSoundSets.WOOL).noOcclusion().dynamicShape().isSuffocating((s, l, p) -> false)
                     .isViewBlocking((s, l, p, box) -> false).isRedstoneConductor((s, l, p) -> false).pushReaction(PushReaction.IMMOVEABLE)), TAB_WORLD));
         }
 
         // NaturaOverworld: logs, leaves, saplings, planks, slabs, stairs, doors
         for (NaturaWood wood : new NaturaWood[] {NaturaWood.MAPLE, NaturaWood.SILVERBELL, NaturaWood.AMARANTH, NaturaWood.TIGER,
                 NaturaWood.WILLOW, NaturaWood.EUCALYPTUS, NaturaWood.HOPSEED, NaturaWood.SAKURA}) {
-            log(wood.getName() + "_log", () -> new NaturaLogBlock(logProps(1.5F, 3.0F, SoundType.WOOD)), 5, 20);
+            log(wood.getName() + "_log", () -> new NaturaLogBlock(logProps(1.5F, 3.0F, BlockSoundSets.WOOD)), 5, 20);
         }
-        plainLog("redwood_bark", 2.0F, 2.0F, SoundType.WOOD, 5, 20);
-        plainLog("redwood_heart", 2.0F, 2.0F, SoundType.WOOD, 5, 20);
-        plainLog("redwood_root", 2.0F, 2.0F, SoundType.WOOD, 5, 20);
+        plainLog("redwood_bark", 2.0F, 2.0F, BlockSoundSets.WOOD, 5, 20);
+        plainLog("redwood_heart", 2.0F, 2.0F, BlockSoundSets.WOOD, 5, 20);
+        plainLog("redwood_root", 2.0F, 2.0F, BlockSoundSets.WOOD, 5, 20);
         for (NaturaWood wood : new NaturaWood[] {NaturaWood.MAPLE, NaturaWood.SILVERBELL, NaturaWood.AMARANTH, NaturaWood.TIGER,
                 NaturaWood.WILLOW, NaturaWood.EUCALYPTUS, NaturaWood.HOPSEED, NaturaWood.SAKURA}) {
             leaves(wood.getName() + "_leaves", props -> new NaturaLeavesBlock(props, false), 30, 60);
@@ -157,11 +159,11 @@ public final class NaturaBlocks {
         overworldPlants();
 
         // NaturaNether: logs, leaves, saplings
-        log("ghostwood_log", () -> new NaturaLogBlock(logProps(3.5F, 24.0F, SoundType.WOOD)), 0, 0);
-        log("darkwood_log", () -> new NaturaLogBlock(logProps(3.5F, 24.0F, SoundType.WOOD)), 0, 0);
-        log("fusewood_log", () -> new FusewoodLogBlock(logProps(3.5F, 24.0F, SoundType.WOOD)), 0, 0);
-        log("bloodwood_log", () -> new BloodwoodLogBlock(logProps(8.0F, 8.0F, SoundType.METAL)), 0, 0);
-        log("bloodwood_bark", () -> new NaturaPlainLogBlock(logProps(8.0F, 8.0F, SoundType.METAL)), 0, 0);
+        log("ghostwood_log", () -> new NaturaLogBlock(logProps(3.5F, 24.0F, BlockSoundSets.WOOD)), 0, 0);
+        log("darkwood_log", () -> new NaturaLogBlock(logProps(3.5F, 24.0F, BlockSoundSets.WOOD)), 0, 0);
+        log("fusewood_log", () -> new FusewoodLogBlock(logProps(3.5F, 24.0F, BlockSoundSets.WOOD)), 0, 0);
+        log("bloodwood_log", () -> new BloodwoodLogBlock(logProps(8.0F, 8.0F, BlockSoundSets.METAL)), 0, 0);
+        log("bloodwood_bark", () -> new NaturaPlainLogBlock(logProps(8.0F, 8.0F, BlockSoundSets.METAL)), 0, 0);
         leaves("ghostwood_leaves", props -> new NaturaLeavesBlock(props, false), 0, 0);
         leaves("bloodwood_leaves", props -> new NaturaLeavesBlock(props, true), 0, 0);
         leaves("fusewood_leaves", props -> new NaturaLeavesBlock(props, false), 0, 0);
@@ -185,7 +187,7 @@ public final class NaturaBlocks {
         for (String door : new String[] {"eucalyptus", "hopseed", "sakura", "redwood", "redwood_bark", "tiger", "maple", "silverbell",
                 "ghostwood", "bloodwood", "darkwood", "fusewood"}) {
             String id = door + "_door";
-            BlockEntry<DoorBlock> block = BLOCKS.register(id, () -> new DoorBlock(BlockSetType.OAK, wood(3.0F, 3.0F).noOcclusion().pushReaction(PushReaction.POPPED)));
+            BlockEntry<DoorBlock> block = BLOCKS.register(id, () -> new DoorBlock(BlockSetType.DEFAULT_WOOD, wood(3.0F, 3.0F).noOcclusion().pushReaction(PushReaction.POPPED)));
             TAB_DECORATIVE.add(ITEMS.register(id, () -> new NaturaDoorItem(block.get(), Registration.itemProps())));
             DOORS.put(id, block);
         }
@@ -196,16 +198,16 @@ public final class NaturaBlocks {
     /** 1.12 NaturaNether: heat sand, tainted soil, thorn vines, nether glass. */
     private static void netherBlocks() {
         NETHER.put("heat_sand", block("heat_sand", () -> new HeatSandBlock(Registration.blockProps().mapColor(MapColor.NETHER).strength(3.0F)
-                .sound(SoundType.SAND)), TAB_WORLD));
+                .sound(BlockSoundSets.SAND)), TAB_WORLD));
         for (String soil : new String[] {"tainted_soil", "tainted_farmland_dry", "tainted_farmland_heated"}) {
             NETHER.put(soil, block(soil, () -> Services.PLATFORM.taintedSoil(Registration.blockProps().mapColor(MapColor.DIRT).strength(2.2F, 15.0F)
-                    .sound(SoundType.GRAVEL)), TAB_WORLD));
+                    .sound(BlockSoundSets.GRAVEL)), TAB_WORLD));
         }
         NETHER.put("thorn_vines", block("thorn_vines", () -> new ThornVinesBlock(Registration.blockProps().mapColor(MapColor.PLANT).replaceable()
-                .noCollision().randomTicks().strength(1.0F).sound(SoundType.VINE).ignitedByLava().pushReaction(PushReaction.POPPED)), TAB_WORLD));
+                .noCollision().randomTicks().strength(1.0F).sound(BlockSoundSets.VINE).ignitedByLava().pushReaction(PushReaction.POPPED)), TAB_WORLD));
         for (String glass : new String[] {"soul", "heat"}) {
             NETHER.put(glass + "_glass", block(glass + "_glass", () -> new NetherGlassBlock(glass.equals("soul"), Registration.blockProps()
-                    .mapColor(MapColor.NONE).strength(1.0F, 1800.0F).sound(SoundType.GLASS).noOcclusion().isValidSpawn((s, l, p, type) -> false)
+                    .mapColor(MapColor.NONE).strength(1.0F, 1800.0F).sound(BlockSoundSets.GLASS).noOcclusion().isValidSpawn((s, l, p, type) -> false)
                     .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, box) -> false)), TAB_WORLD));
         }
     }
@@ -213,24 +215,24 @@ public final class NaturaBlocks {
     /** 1.12 NaturaNether after the berry bushes: obelisk, glowshrooms, hopper, redstone parts, rails, furnace. */
     private static void netherDevices() {
         NETHER.put("respawn_obelisk", block("respawn_obelisk", () -> new RespawnObeliskBlock(Registration.blockProps().mapColor(MapColor.WOOD)
-                .strength(2.0F, 600000.0F).sound(SoundType.WOOD).ignitedByLava()
+                .strength(2.0F, 600000.0F).sound(BlockSoundSets.WOOD).ignitedByLava()
                 .lightLevel(s -> s.getValue(RespawnObeliskBlock.ACTIVE) ? 7 : 0)), TAB_WORLD));
         for (String color : new String[] {"green", "blue", "purple"}) {
             GLOWSHROOMS.put(color, block(color + "_glowshroom", () -> new NaturaGlowshroomBlock(color, Registration.blockProps()
-                    .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).lightLevel(s -> 9)
+                    .mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS).lightLevel(s -> 9)
                     .pushReaction(PushReaction.POPPED)), TAB_WORLD));
         }
         for (String color : new String[] {"green", "blue", "purple"}) {
             BlockEntry<LargeGlowshroomBlock> large = BLOCKS.register(color + "_large_glowshroom", () -> new LargeGlowshroomBlock(
-                    () -> GLOWSHROOMS.get(color).get(), Registration.blockProps().mapColor(MapColor.WOOD).instabreak().sound(SoundType.WOOD)
+                    () -> GLOWSHROOMS.get(color).get(), Registration.blockProps().mapColor(MapColor.WOOD).instabreak().sound(BlockSoundSets.WOOD)
                     .lightLevel(s -> 9).noOcclusion().dynamicShape().ignitedByLava()));
             ITEMS.register(color + "_large_glowshroom", () -> new NaturaBlockItem(large.get(), Registration.itemProps()));
             LARGE_GLOWSHROOMS.put(color, large);
         }
         BLAZE_HOPPER = block("blaze_hopper", () -> new HopperBlock(Registration.blockProps().mapColor(MapColor.NETHER).requiresCorrectToolForDrops()
-                .strength(3.0F, 8.0F).sound(SoundType.METAL).noOcclusion()), TAB_WORLD);
+                .strength(3.0F, 8.0F).sound(BlockSoundSets.METAL).noOcclusion()), TAB_WORLD);
         NETHER.put("nether_lever", block("nether_lever", () -> new LeverBlock(Registration.blockProps().noCollision().strength(0.5F)
-                .sound(SoundType.WOOD).pushReaction(PushReaction.POPPED)), TAB_WORLD));
+                .sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED)), TAB_WORLD));
         NETHER.put("nether_button", block("nether_button", () -> new ButtonBlock(NETHERRACK, 20, Registration.blockProps().noCollision()
                 .strength(0.5F).pushReaction(PushReaction.POPPED)), TAB_WORLD));
         NETHER.put("nether_pressure_plate", block("nether_pressure_plate", () -> new PressurePlateBlock(BlockSetType.STONE, Registration.blockProps()
@@ -241,13 +243,13 @@ public final class NaturaBlocks {
         NETHER.put("blaze_activator_rail", block("blaze_activator_rail", () -> new BlazeRailBlocks.Powered(rail(), true), TAB_WORLD));
         NETHER.put("blaze_detector_rail", block("blaze_detector_rail", () -> new BlazeRailBlocks.Detector(rail()), TAB_WORLD));
         NETHERRACK_FURNACE = block("netherrack_furnace", () -> new NetherrackFurnaceBlock(Registration.blockProps().mapColor(MapColor.NETHER)
-                .requiresCorrectToolForDrops().strength(3.5F, 3.5F).sound(SoundType.STONE).lightLevel(s -> s.getValue(NetherrackFurnaceBlock.LIT) ? 13 : 0)), TAB_WORLD);
+                .requiresCorrectToolForDrops().strength(3.5F, 3.5F).sound(BlockSoundSets.STONE).lightLevel(s -> s.getValue(NetherrackFurnaceBlock.LIT) ? 13 : 0)), TAB_WORLD);
         NETHERRACK_FURNACE_BE = Registration.register(Registries.BLOCK_ENTITY_TYPE, "netherrack_furnace",
                 () -> Services.PLATFORM.blockEntityType(NetherrackFurnaceBlockEntity::new, NETHERRACK_FURNACE.get()));
     }
 
     private static BlockBehaviour.Properties rail() {
-        return Registration.blockProps().noCollision().strength(0.7F).sound(SoundType.METAL);
+        return Registration.blockProps().noCollision().strength(0.7F).sound(BlockSoundSets.METAL);
     }
 
     /** 1.12 NaturaOverworld registration order: colored grass, bluebells, berry bushes, crops, saguaro. */
@@ -255,7 +257,7 @@ public final class NaturaBlocks {
         for (String type : new String[] {"topiary", "bluegrass", "autumnal"}) {
             String id = type.equals("bluegrass") ? "bluegrass" : type + "_grass";
             BlockEntry<Block> grass = block(id, () -> new Block(Registration.blockProps().mapColor(MapColor.GRASS).strength(0.6F)
-                    .sound(SoundType.GRASS)), TAB_WORLD);
+                    .sound(BlockSoundSets.GRASS)), TAB_WORLD);
             COLORED_GRASS.put(id, grass);
             switch (type) {
                 case "topiary" -> COLORED_GRASS_TOPIARY = grass;
@@ -266,15 +268,15 @@ public final class NaturaBlocks {
         for (var grass : new java.util.ArrayList<>(COLORED_GRASS.entrySet())) {
             String id = grass.getKey();
             COLORED_GRASS.put(id + "_slab", block(id + "_slab", () -> new SlabBlock(Registration.blockProps().mapColor(MapColor.DIRT).strength(0.6F)
-                    .sound(SoundType.GRASS)), TAB_DECORATIVE));
+                    .sound(BlockSoundSets.GRASS)), TAB_DECORATIVE));
         }
         for (var grass : new String[] {"topiary_grass", "bluegrass", "autumnal_grass"}) {
             BlockEntry<? extends Block> full = COLORED_GRASS.get(grass);
             COLORED_GRASS.put(grass + "_stairs", block(grass + "_stairs", () -> new StairBlock(full.get().defaultBlockState(),
-                    Registration.blockProps().mapColor(MapColor.GRASS).strength(0.6F).sound(SoundType.GRASS)), TAB_DECORATIVE));
+                    Registration.blockProps().mapColor(MapColor.GRASS).strength(0.6F).sound(BlockSoundSets.GRASS)), TAB_DECORATIVE));
         }
         BLUEBELLS = block("bluebells", () -> new NaturaPlantBlock(Registration.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak()
-                .sound(SoundType.GRASS).pushReaction(PushReaction.POPPED)), TAB_WORLD);
+                .sound(BlockSoundSets.GRASS).pushReaction(PushReaction.POPPED)), TAB_WORLD);
         for (String berry : new String[] {"raspberry", "blueberry", "blackberry", "maloberry"}) {
             bush(berry, false);
         }
@@ -286,12 +288,12 @@ public final class NaturaBlocks {
     }
 
     private static BlockBehaviour.Properties cropProps() {
-        return Registration.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP)
+        return Registration.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.CROP)
                 .pushReaction(PushReaction.POPPED);
     }
 
     private static BlockBehaviour.Properties cactus() {
-        return Registration.blockProps().mapColor(MapColor.PLANT).strength(0.3F).sound(SoundType.WOOL).noOcclusion().randomTicks()
+        return Registration.blockProps().mapColor(MapColor.PLANT).strength(0.3F).sound(BlockSoundSets.WOOL).noOcclusion().randomTicks()
                 .pushReaction(PushReaction.POPPED);
     }
 
@@ -299,7 +301,7 @@ public final class NaturaBlocks {
     private static void bush(String berry, boolean nether) {
         String id = berry + "_bush";
         BlockEntry<NaturaBerryBushBlock> holder = block(id, () -> new NaturaBerryBushBlock(nether, () -> NaturaItems.BERRIES.get(berry).get(),
-                Registration.blockProps().mapColor(MapColor.PLANT).strength(0.3F).randomTicks().sound(SoundType.GRASS).noOcclusion()
+                Registration.blockProps().mapColor(MapColor.PLANT).strength(0.3F).randomTicks().sound(BlockSoundSets.GRASS).noOcclusion()
                         .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, box) -> false).isRedstoneConductor((s, l, p) -> false)
                         .pushReaction(PushReaction.POPPED)), TAB_WORLD);
         BUSHES.put(id, holder);
@@ -310,10 +312,10 @@ public final class NaturaBlocks {
 
     private static BlockBehaviour.Properties wood(float hardness, float resistance) {
         return Registration.blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(hardness, resistance)
-                .sound(SoundType.WOOD).ignitedByLava();
+                .sound(BlockSoundSets.WOOD).ignitedByLava();
     }
 
-    private static BlockBehaviour.Properties logProps(float hardness, float resistance, SoundType sound) {
+    private static BlockBehaviour.Properties logProps(float hardness, float resistance, ResourceKey<BlockSoundSet> sound) {
         return Registration.blockProps().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(hardness, resistance)
                 .sound(sound).ignitedByLava();
     }
@@ -332,13 +334,13 @@ public final class NaturaBlocks {
         }
     }
 
-    private static void plainLog(String id, float hardness, float resistance, SoundType sound, int encouragement, int flammability) {
+    private static void plainLog(String id, float hardness, float resistance, ResourceKey<BlockSoundSet> sound, int encouragement, int flammability) {
         log(id, () -> new NaturaPlainLogBlock(logProps(hardness, resistance, sound)), encouragement, flammability);
     }
 
     private static <B extends Block> void leaves(String id, Function<BlockBehaviour.Properties, B> block, int encouragement, int flammability) {
         BlockEntry<B> holder = block(id, () -> block.apply(Registration.blockProps().mapColor(MapColor.PLANT).strength(0.2F).randomTicks()
-                .sound(SoundType.GRASS).noOcclusion().isValidSpawn((s, l, p, type) -> type == net.minecraft.world.entity.EntityTypes.OCELOT || type == net.minecraft.world.entity.EntityTypes.PARROT)
+                .sound(BlockSoundSets.GRASS).noOcclusion().isValidSpawn((s, l, p, type) -> type == net.minecraft.world.entity.EntityTypes.OCELOT || type == net.minecraft.world.entity.EntityTypes.PARROT)
                 .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p, box) -> false).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor((s, l, p) -> false)), TAB_WORLD);
         LEAVES.put(id, holder);
         if (flammability > 0) {
@@ -349,7 +351,7 @@ public final class NaturaBlocks {
     private static void sapling(String name, TagKey<Block> soil, boolean hanging) {
         String id = name + "_sapling";
         BlockEntry<NaturaSaplingBlock> holder = block(id, () -> new NaturaSaplingBlock(name, NaturaTrees.forSapling(name), soil, hanging,
-                Registration.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS)
+                Registration.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS)
                         .pushReaction(PushReaction.POPPED)), TAB_WORLD);
         SAPLINGS.put(id, holder);
     }
@@ -364,11 +366,11 @@ public final class NaturaBlocks {
         BlockEntry<SlabBlock> slab = block(name + "_slab", () -> new SlabBlock(wood(2.0F, 2.0F)), TAB_DECORATIVE);
         FLAMMABLE.put(slab, new int[] {5, 20});
         BlockEntry<StairBlock> stairs = block(name + "_stairs", () -> new StairBlock(planks.get().defaultBlockState(), wood(2.0F, 2.0F)), TAB_DECORATIVE);
-        BlockEntry<ButtonBlock> button = block(name + "_button", () -> new ButtonBlock(BlockSetType.OAK, 30,
+        BlockEntry<ButtonBlock> button = block(name + "_button", () -> new ButtonBlock(BlockSetType.DEFAULT_WOOD, 30,
                 Registration.blockProps().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED)), TAB_DECORATIVE);
-        BlockEntry<PressurePlateBlock> plate = block(name + "_pressure_plate", () -> new PressurePlateBlock(BlockSetType.OAK,
+        BlockEntry<PressurePlateBlock> plate = block(name + "_pressure_plate", () -> new PressurePlateBlock(BlockSetType.DEFAULT_WOOD,
                 wood(0.5F, 0.5F).forceSolidOn().noCollision().pushReaction(PushReaction.POPPED)), TAB_DECORATIVE);
-        BlockEntry<TrapDoorBlock> trapdoor = block(name + "_trapdoor", () -> new TrapDoorBlock(BlockSetType.OAK,
+        BlockEntry<TrapDoorBlock> trapdoor = block(name + "_trapdoor", () -> new TrapDoorBlock(BlockSetType.DEFAULT_WOOD,
                 wood(3.0F, 3.0F).noOcclusion().isValidSpawn((s, l, p, type) -> false)), TAB_DECORATIVE);
         BlockEntry<FenceBlock> fence = block(name + "_fence", () -> new FenceBlock(wood(2.0F, 3.0F).forceSolidOn()), TAB_DECORATIVE);
         BlockEntry<FenceGateBlock> gate = block(name + "_fence_gate", () -> new FenceGateBlock(WoodType.OAK, wood(2.0F, 3.0F).forceSolidOn()), TAB_DECORATIVE);

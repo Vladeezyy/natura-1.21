@@ -1,6 +1,7 @@
 package com.progwml6.natura.common.block;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 import net.minecraft.core.BlockPos;
@@ -27,8 +28,8 @@ public class NaturaLeavesBlock extends LeavesBlock {
     private final boolean dropsRedstone;
 
     public NaturaLeavesBlock(Properties properties, boolean dropsRedstone) {
-        // 1.12 leaves had no falling leaf particles
-        super(net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        // 1.12 leaves had no ambient sound
+        super(Optional.empty(), properties);
         this.dropsRedstone = dropsRedstone;
     }
 
