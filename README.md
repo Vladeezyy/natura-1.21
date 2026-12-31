@@ -1,5 +1,10 @@
 # Natura for Minecraft 1.21.1 (unofficial port)
 
+<p>
+  <a href="https://discord.gg/FPCQumm8kn"><img src="docs/discord.png" alt="Chat with us on Discord" height="56"></a>
+  <a href="https://github.com/Vladeezyy/natura-1.21/issues"><img src="docs/report-a-bug.png" alt="Report a bug" height="56"></a>
+</p>
+
 An unofficial port of [Natura](https://github.com/progwml6/Natura) 4.3.2 (Minecraft 1.12.2) by mDiyo, progwml6 and
 the Slime Knights to Minecraft 1.21.1 for **NeoForge** 21.1 and **Fabric** (Fabric API required).
 
